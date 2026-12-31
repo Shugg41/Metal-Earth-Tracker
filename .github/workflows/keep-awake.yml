@@ -57,7 +57,9 @@ jobs:
               # If the app fell asleep, click the wake-up button (search every
               # frame — the platform shell sometimes wraps content).
               for frame in page.frames:
-                  wake = frame.get_by_text(re.compile("get this app back up|wake", re.I))
+                  # Match the button itself: the sleep page also has the sentence
+                  # "Would you like to wake it back up?", and clicking that does nothing.
+                  wake = frame.get_by_role("button", name=re.compile("get this app back up", re.I))
                   if wake.count():
                       print("App was asleep — clicking wake-up button...")
                       wake.first.click()
